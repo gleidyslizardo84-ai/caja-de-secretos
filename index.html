@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Caja de Secretos | Confiesa tu Problema Anónimo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f7f9fb;
+    }
+    .advice-box {
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="sticky top-0 z-10 bg-white shadow-md p-4">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-extrabold text-blue-700">La Caja de Secretos</h1>
+      <div id="auth-status" class="flex items-center text-sm font-medium text-gray-600"></div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-4 md:p-8">
+    <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mb-8 rounded-lg shadow-inner">
+      <p class="font-bold text-blue-800 text-lg">🗝️ Abre La Caja de Secretos.</p>
+      <p class="text-blue-700 mt-1">
+        Confiesa tu problema anónimo. Aquí encuentras la voz de aliento y la solución imparcial que necesitas. La comunidad es tu confidente.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <section class="lg:col-span-1 space-y-8">
+        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+          <h2 class="text-xl font-bold mb-4 text-gray-800">🗣️ Comparte tu Historia</h2>
+          <p class="text-gray-500 mb-4 text-sm">
+            Cuéntanos tu problema. Un espectador global, sin prejuicios, te dará su consejo.
+          </p>
+          <form id="problem-form">
+            <div class="mb-4">
+              <label for="problem-category" class="block text-sm font-medium text-gray-700 mb-1">Categoría del Problema</label>
+              <select id="problem-category" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                <option value="" disabled selected>Selecciona una opción...</option>
+                <option value="Personal">Problemas Personales y Soledad</option>
+                <option value="Familia">Familia y Relaciones</option>
+                <option value="Laboral">Laboral y Emprendimiento</option>
+                <option value="Habilidades">Habilidades, Costura y Hobbies</option>
+                <option value="Misterio">Misterio/Paranormal</option>
+                <option value="Otros">Otros Temas</option>
+              </select>
+            </div>
+            <div class="mb-4">
+              <label for="problem-title" class="block text-sm font-medium text-gray-700 mb-1">Título Conciso</label>
+              <input type="text" id="problem-title" required maxlength="100" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+            </div>
+            <div class="mb-6">
+              <label for="problem-story" class="block text-sm font-medium text-gray-700 mb-1">Tu Historia Completa (El Secreto)</label>
+              <textarea id="problem-story" rows="6" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 resize-none" placeholder="Sé honesto. Cuanto más claro seas, mejor será el consejo que recibas."></textarea>
+            </div>
+            <button type="submit" id="submit-button" class="w-full py-3 px-4 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 transition">
+              Publicar Secreto
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+          <h2 class="text-xl font-bold mb-4 text-gray-800">🔍 Buscar Historias por Categoría</h2>
+          <select id="category-filter" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
+            <option value="Todos">Mostrar Todas las Categorías (Nuevas)</option>
+            <option value="Popular">🔥 Historias Populares</option>
+            <option value="Personal">Personal y Soledad</option>
+            <option value="Familia">Familia y Relaciones</option>
+            <option value="Laboral">Laboral y Emprendimiento</option>
+            <option value="Habilidades">Habilidades, Costura y Hobbies</option>
+            <option value="Misterio">Misterio/Paranormal</option>
+            <option value="Otros">Otros Temas</option>
+          </select>
+        </div>
+
+        <div class="bg-purple-600 p-6 rounded-xl shadow-lg text-white text-center">
+          <h3 class="text-xl font-bold mb-2">¡ANALIZAMOS TU CASO EN VIDEO!</h3>
+          <p class="text-sm mb-4">
+            Si tu historia es popular, la pasaremos a video (cambiando nombres) para analizar los mejores consejos de la comunidad.
+          </p>
+          <a href="https://www.youtube.com/channel/UC0iScYl1rhKXAQDA4GqQ6kA" target="_blank" class="block w-full py-2 mb-2 bg-white text-purple-600 font-bold rounded-lg hover:bg-gray-100">
+            ▶️ Suscríbete a YouTube (Terror/Costura)
+          </a>
+          <a href="https://rumble.com/user/gleidyslizardo" target="_blank" class="block w-full py-2 bg-yellow-400 text-gray-900 font-bold rounded-lg hover:bg-yellow-500">
+            🔥 Sígueme en Rumble
+          </a>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+          <h3 class="text-xl font-bold mb-2 text-gray-800">☕ Apoya el Mantenimiento</h3>
+          <p class="text-sm text-gray-500 mb-4">
+            ¿El consejo que recibiste te fue útil? Un pequeño donativo ayuda a cubrir los costos de servidor y desarrollo.
+          </p>
+          <a href="https://www.paypal.me/ventadepdf?country.x=VE&locale.x=es_XC" target="_blank" class="block w-full py-3 bg-green-500 text-white font-bold rounded-lg shadow-md hover:bg-green-600">
+            🎁 Donar para el Mantenimiento
+          </a>
+        </div>
+      </section>
+
+      <section class="lg:col-span-2">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">🌎 Feed de Secretos Globales</h2>
+        <div id="problems-feed" class="space-y-4">
+          <div id="loading-spinner" class="text-center py-10">
+            <svg class="animate-spin h-8 w-8 text-blue-500 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <p class="mt-2 text-gray-500">Cargando historias del mundo...</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-gray-800 text-white p-4 mt-8">
+    <div class="max-w-7xl mx-auto text-center text-sm">
+      <p>&copy; 2024 La Caja de Secretos. Todas las historias son anónimas. <span class="font-bold">Tu privacidad es nuestra prioridad.</span></p>
+      <p class="text-xs mt-1 text-gray-400">Las historias populares pueden ser adaptadas para contenido de video, cambiando nombres y detalles.</p>
+    </div>
+  </footer>
+
+  <div id="notification-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+  <div id="advice-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl p-6">
+      <div class="flex justify-between items-center border-b pb-3 mb-4">
+        <h3 class="text-xl font-bold text-blue-700">Consejos del Espectador</h3>
+        <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <h4 id="modal-problem-title" class="text-lg font-semibold mb-2 text-gray-800"></h4>
+      <p id="modal-problem-story" class="text-gray-600 advice-box mb-4 p-3 bg-gray-50 rounded-lg border"></p>
+      <h5 class="font-bold text-gray-700 mb-2 border-t pt-4">Respuestas de la Comunidad (<span id="advice-count">0</span>)</h5>
+      <div id="advice-list" class="space-y-3 advice-box mb-4"></div>
+      <form id="advice-form">
+        <input type="hidden" id="advice-problem-id" />
+        <textarea id="advice-text" rows="3" required class="w-full p-2 border border-blue-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 resize-none mb-3" placeholder="Escribe tu consejo como espectador imparcial..."></textarea>
+        <button type="submit" class="w-full py-2 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-600">
+          Enviar Consejo
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    // 🔥 CONFIGURACIÓN DE FIREBASE: YA INTEGRADA CON TUS DATOS 🔥
+    const firebaseConfig = {
+      apiKey: "AIzaSyCIJ07cDxNtHc5uZxRqwPJwF1nvGrZDeng",
+      authDomain: "caja-de-secretos.firebaseapp.com",
+      projectId: "caja-de-secretos",
+      storageBucket: "caja-de-secretos.firebasestorage.app",
+      messagingSenderId: "1094719219419",
+      appId: "1:1094719219419:web:f479bbbe1b858247a4cefe"
+    };
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, query, where, onSnapshot, addDoc, serverTimestamp, updateDoc, increment, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    let currentUserId = null;
+    let currentProblemId = null;
+    let currentFilter = 'Todos';
+    let unsubscribeProblems = null;
+
+    const problemsFeed = document.getElementById('problems-feed');
+    const adviceModal = document.getElementById('advice-modal');
+    const adviceList = document.getElementById('advice-list');
+    const adviceForm = document.getElementById('advice-form');
+    const problemForm = document.getElementById('problem-form');
+    const authStatus = document.getElementById('auth-status');
+    const loadingSpinner = document.getElementById('loading-spinner');
+    const notificationContainer = document.getElementById('notification-container');
+    const categoryFilter = document.getElementById('category-filter');
+
+    function showNotification(message, type = 'success') {
+      const color = type === 'success' ? 'bg-green-500' : 'bg-red-500';
+      const notification = document.createElement('div');
+      notification.className = `${color} text-white px-4 py-3 rounded-lg shadow-xl transition-all duration-500 transform translate-x-0 opacity-100`;
+      notification.textContent = message;
+      notificationContainer.prepend(notification);
+      setTimeout(() => {
+        notification.classList.add('opacity-0');
+        notification.addEventListener('transitionend', () => notification.remove());
+      }, 5000);
+    }
+
+    signInAnonymously(auth).catch(console.error);
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        currentUserId = user.uid;
+        authStatus.innerHTML = `Espectador ID: <span class="text-blue-700">${currentUserId.substring(0, 8)}...</span>`;
+        setupProblemsListener();
+        categoryFilter.addEventListener('change', (e) => {
+          currentFilter = e.target.value;
+          loadingSpinner.classList.remove('hidden');
+          setupProblemsListener();
+        });
+      }
+    });
+
+    function getProblemsCollectionRef() {
+      return collection(db, "problems");
+    }
+
+    function setupProblemsListener() {
+      if (unsubscribeProblems) unsubscribeProblems();
+      let q = currentFilter === 'Todos' || currentFilter === 'Popular'
+        ? query(getProblemsCollectionRef())
+        : query(getProblemsCollectionRef(), where('category', '==', currentFilter));
+      
+      unsubscribeProblems = onSnapshot(q, (snapshot) => {
+        loadingSpinner.classList.add('hidden');
+        const problems = [];
+        snapshot.forEach(doc => problems.push({ id: doc.id, ...doc.data() }));
+        if (currentFilter === 'Popular') {
+          problems.sort((a, b) => (b.adviceCount || 0) - (a.adviceCount || 0));
+        } else {
+          problems.sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
+        }
+        renderProblems(problems);
+      }, (error) => {
+        problemsFeed.innerHTML = '<p class="text-red-500">Error al cargar historias.</p>';
+      });
+    }
+
+    const categoryColors = {
+      'Personal': 'bg-red-100 text-red-700',
+      'Familia': 'bg-purple-100 text-purple-700',
+      'Laboral': 'bg-green-100 text-green-700',
+      'Habilidades': 'bg-yellow-100 text-yellow-700',
+      'Misterio': 'bg-black text-white',
+      'Otros': 'bg-gray-100 text-gray-700'
+    };
+
+    window.reportProblem = async (problemId) => {
+      if (!currentUserId) return showNotification("Debes estar autenticado.", 'error');
+      showNotification("Historia reportada.");
+      try {
+        const ref = doc(db, "problems", problemId);
+        await updateDoc(ref, { reports: increment(1) });
+      } catch (e) {
+        showNotification("Error al reportar.", 'error');
+      }
+    };
+
+    function renderProblems(problems) {
+      problemsFeed.innerHTML = problems.length === 0
+        ? '<p class="text-center text-gray-500 py-10">No hay historias. ¡Sé el primero en compartir la tuya!</p>'
+        : problems.map(p => {
+            const isOwner = p.userId === currentUserId;
+            const catClass = categoryColors[p.category] || categoryColors['Otros'];
+            const adviceCount = p.adviceCount || 0;
+            const reportsCount = p.reports || 0;
+            return `
+              <div class="bg-white p-5 rounded-xl shadow-md hover:shadow-lg border border-gray-100">
+                <div class="flex justify-between items-start mb-2">
+                  <h3 class="text-xl font-bold text-gray-800">${p.title}</h3>
+                  <div class="flex space-x-2 text-xs font-semibold">
+                    <span class="${catClass} px-2 py-0.5 rounded-full">${p.category || 'Sin Categoría'}</span>
+                    <span class="text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">${isOwner ? 'TU HISTORIA' : 'GLOBAL'}</span>
+                  </div>
+                </div>
+                <p class="text-sm text-gray-600 mb-3 line-clamp-3">${p.story}</p>
+                <div class="flex justify-between items-center text-xs text-gray-400 border-t pt-3 mt-3">
+                  <div class="flex space-x-4 items-center">
+                    <span class="font-bold text-gray-600">💬 ${adviceCount} Consejos</span>
+                    ${reportsCount > 0 ? `<span class="text-red-500">🚩 ${reportsCount} Denuncias</span>` : ''}
+                  </div>
+                  <div class="flex space-x-2">
+                    <button onclick="reportProblem('${p.id}')" class="text-red-400 hover:text-red-600 p-1 rounded-full hover:bg-red-50" title="Reportar">
+                      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM9 15a1 1 0 011-1h6a1 1 0 110 2h-6a1 1 0 01-1-1z" clip-rule="evenodd"></path></svg>
+                    </button>
+                    <button onclick="loadAdviceModal(event, ${JSON.stringify(p).replace(/"/g, '&quot;')})" class="text-blue-500 font-semibold hover:text-blue-700 p-1 rounded-lg">Ver Consejos →</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+    }
+
+    window.loadAdviceModal = (event, problem) => {
+      if (event?.target.closest('button.text-red-400')) return;
+      const p = typeof problem === 'string' ? JSON.parse(problem) : problem;
+      currentProblemId = p.id;
+      document.getElementById('advice-problem-id').value = p.id;
+      document.getElementById('modal-problem-title').textContent = `${p.title} [${p.category}]`;
+      document.getElementById('modal-problem-story').textContent = p.story;
+      adviceModal.classList.remove('hidden');
+      adviceModal.classList.add('flex');
+      setupAdviceListener(p.id);
+    };
+
+    problemForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cat = document.getElementById('problem-category').value;
+      const title = document.getElementById('problem-title').value.trim();
+      const story = document.getElementById('problem-story').value.trim();
+      const btn = document.getElementById('submit-button');
+      if (!currentUserId || !cat) return showNotification("Completa todos los campos.", 'error');
+      btn.disabled = true;
+      btn.textContent = 'Publicando...';
+      try {
+        await addDoc(getProblemsCollectionRef(), {
+          category: cat, title, story, userId: currentUserId,
+          adviceCount: 0, reports: 0, timestamp: serverTimestamp()
+        });
+        problemForm.reset();
+        showNotification("¡Historia publicada con éxito!");
+      } catch (e) {
+        showNotification("Error al publicar.", 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publicar Secreto';
+      }
+    });
+
+    window.closeModal = () => {
+      adviceModal.classList.add('hidden');
+      adviceModal.classList.remove('flex');
+    };
+
+    function getAdviceCollectionRef(problemId) {
+      return collection(db, `problems/${problemId}/advice`);
+    }
+
+    window.handleReactionVote = async (problemId, adviceId, type) => {
+      if (!currentUserId) return showNotification("Debes estar autenticado.", 'error');
+      try {
+        const ref = doc(db, `problems/${problemId}/advice`, adviceId);
+        const update = {};
+        update[`reactions.${type}`] = increment(1);
+        await updateDoc(ref, update);
+        showNotification(`¡Reacción registrada!`, 'success');
+      } catch (e) {
+        showNotification("Error al votar.", 'error');
+      }
+    };
+
+    function setupAdviceListener(problemId) {
+      const q = query(getAdviceCollectionRef(problemId));
+      onSnapshot(q, (snapshot) => {
+        const advices = [];
+        snapshot.forEach(doc => {
+          const d = doc.data();
+          if (!d.reactions) d.reactions = { useful: 0, love: 0, inspire: 0 };
+          d.totalVotes = (d.reactions.useful || 0) + (d.reactions.love || 0) + (d.reactions.inspire || 0);
+          advices.push({ id: doc.id, ...d });
+        });
+        advices.sort((a, b) => b.totalVotes !== a.totalVotes ? b.totalVotes - a.totalVotes : (a.timestamp?.seconds || 0) - (b.timestamp?.seconds || 0));
+        renderAdvice(advices);
+      }, (error) => {
+        adviceList.innerHTML = '<p class="text-red-500">Error al cargar consejos.</p>';
+      });
+    }
+
+    const reactionMap = {
+      'useful': { emoji: '👍', color: 'bg-green-500 hover:bg-green-600', text: 'Útil' },
+      'love': { emoji: '❤️', color: 'bg-red-500 hover:bg-red-600', text: 'Amor' },
+      'inspire': { emoji: '✨', color: 'bg-yellow-500 hover:bg-yellow-600', text: 'Inspira' }
+    };
+
+    function renderAdvice(advices) {
+      document.getElementById('advice-count').textContent = advices.length;
+      adviceList.innerHTML = advices.length === 0
+        ? '<p class="text-center text-gray-400 py-4">Sé el primer espectador en dar tu consejo.</p>'
+        : advices.map(a => {
+            const date = a.timestamp ? new Date(a.timestamp.seconds * 1000).toLocaleString() : 'Fecha Desconocida';
+            const isOwn = a.userId === currentUserId;
+            const reactions = a.reactions || { useful: 0, love: 0, inspire: 0 };
+            let reactionsHtml = '<div class="flex space-x-2">';
+            Object.keys(reactionMap).forEach(key => {
+              const r = reactionMap[key];
+              reactionsHtml += `<button onclick="handleReactionVote('${currentProblemId}', '${a.id}', '${key}')" class="flex items-center text-xs px-3 py-1 rounded-full ${r.color} text-white font-semibold">${r.emoji} ${reactions[key] || 0}</button>`;
+            });
+            reactionsHtml += '</div>';
+            return `
+              <div class="p-3 rounded-xl shadow-md border ${isOwn ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200'}">
+                <p class="text-sm text-gray-700 mb-2">${a.text}</p>
+                <div class="flex flex-col md:flex-row md:justify-between items-start md:items-center mt-2 border-t pt-2">
+                  <p class="text-xs ${isOwn ? 'text-blue-500' : 'text-gray-400'} mb-2 md:mb-0">Consejero ID: ${a.userId.substring(0, 8)}... - ${date}</p>
+                  ${reactionsHtml}
+                </div>
+              </div>
+            `;
+          }).join('');
+      adviceList.scrollTop = adviceList.scrollHeight;
+    }
+
+    adviceForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = document.getElementById('advice-text').value.trim();
+      const problemId = document.getElementById('advice-problem-id').value;
+      const btn = adviceForm.querySelector('button');
+      if (!currentUserId || !text || !problemId) return;
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+      try {
+        await addDoc(getAdviceCollectionRef(problemId), {
+          text, userId: currentUserId,
+          reactions: { useful: 0, love: 0, inspire: 0 },
+          timestamp: serverTimestamp()
+        });
+        const problemRef = doc(db, "problems", problemId);
+        await updateDoc(problemRef, { adviceCount: increment(1) });
+        document.getElementById('advice-text').value = '';
+        showNotification("¡Consejo enviado!", 'success');
+      } catch (e) {
+        showNotification("Error al enviar consejo.", 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Enviar Consejo';
+      }
+    });
+  </script>
+</body>
+</html>
